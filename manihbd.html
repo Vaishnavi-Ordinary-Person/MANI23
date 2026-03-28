@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Manikandan </title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --orange: #e8834a;
+    --peach: #f4a96a;
+    --accent: #c0622a;
+    --dark: #2b1a0e;
+    --text: #3d2710;
+    --light-peach: #fceade;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── STARS BACKGROUND ─── */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--peach);
+    opacity: 0;
+    animation: twinkle var(--dur) ease-in-out infinite var(--delay);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ─── LANDING ─── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 100%;
+    padding: 60px 20px;
+  }
+
+  .landing-badge {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--dark);
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+  .landing-title span {
+    color: var(--orange);
+    display: block;
+  }
+
+  .landing-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--accent);
+    margin-top: 20px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .scroll-hint {
+    margin-top: 60px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--peach);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--peach);
+    margin: 10px auto 0;
+    animation: lineDown 1.5s ease-in-out infinite;
+  }
+  @keyframes lineDown {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.3; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    text-align: center;
+    padding: 20px 0 0;
+    font-size: 1.5rem;
+    opacity: 0.4;
+    letter-spacing: 0.3em;
+  }
+
+  /* ─── LETTER ─── */
+  #letter {
+    padding-top: 60px;
+  }
+
+  .section-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--peach);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 30px;
+  }
+
+  .letter-box {
+    background: var(--light-peach);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+    padding: 36px 32px;
+    line-height: 2;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text);
+    box-shadow: 6px 6px 0 var(--peach);
+  }
+
+  .letter-box p { margin-bottom: 18px; }
+  .letter-box p:last-child { margin-bottom: 0; }
+
+  .letter-sign {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--orange);
+  }
+
+  /* ─── INTERACTIVE ─── */
+  #interactive {
+    padding-top: 40px;
+  }
+
+  .cake-btn {
+    display: block;
+    margin: 30px auto;
+    font-size: 4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  .cake-btn:hover { transform: scale(1.2) rotate(-5deg); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .surprise-msg {
+    display: none;
+    background: var(--orange);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    text-align: center;
+    padding: 20px 28px;
+    border-radius: 12px;
+    margin-top: 10px;
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* ─── QUIZ ─── */
+  .quiz-card {
+    background: white;
+    border: 2px solid var(--light-peach);
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 4px 4px 0 var(--peach);
+  }
+
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  .quiz-opts { display: flex; flex-direction: column; gap: 12px; }
+
+  .quiz-opt {
+    background: var(--cream);
+    border: 2px solid var(--light-peach);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--orange); background: var(--light-peach); }
+  .quiz-opt.correct { border-color: #5aad7a; background: #e6f7ec; }
+  .quiz-opt.wrong { border-color: #e05252; background: #fdeaea; }
+
+  .quiz-result {
+    margin-top: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    min-height: 30px;
+    color: var(--accent);
+  }
+
+  /* ─── DON'T CLICK ─── */
+  .danger-btn {
+    display: block;
+    margin: 40px auto 0;
+    padding: 16px 36px;
+    background: transparent;
+    border: 2px solid var(--orange);
+    border-radius: 50px;
+    color: var(--orange);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .danger-btn:hover { background: var(--orange); color: white; }
+
+  .danger-msg {
+    display: none;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    animation: pop 0.4s ease;
+  }
+
+  /* ─── ENDING ─── */
+  #ending {
+    text-align: center;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 60px 20px;
+  }
+
+  .ending-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .ending-sub {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ─── FIREWORKS ─── */
+  #fireworks-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .firework-btn {
+    margin-top: 40px;
+    padding: 18px 44px;
+    background: var(--orange);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(232, 131, 74, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .firework-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(232, 131, 74, 0.5); }
+
+  /* ─── CONFETTI STRIP ─── */
+  .confetti-strip {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px 0 10px;
+    font-size: 1.5rem;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS BG -->
+<div class="stars" id="stars"></div>
+<canvas id="fireworks-canvas"></canvas>
+
+<!-- ─── LANDING ─── -->
+<section id="landing">
+  <p class="landing-badge"> For the one who never misses a headshot </p>
+  <h1 class="landing-title">
+    Happy Birthday<br>
+    <span>Manikandan.</span>
+  </h1>
+  <p class="landing-sub">"The Zone Rusher. The Clutch King. The One."</p>
+  <p style="font-family:'Lato',sans-serif; font-size:0.85rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--peach); margin-top:18px; opacity:0; animation: fadeUp 1s ease forwards 1s;">✦ 23rd February ✦</p>
+  <div class="scroll-hint">scroll down</div>
+</section>
+
+<!-- ─── LETTER ─── -->
+<section id="letter">
+  <p class="section-label"> A note for you</p>
+  <h2 class="section-title">From the heart,<br>unfiltered.</h2>
+  <div class="letter-box">
+    <p>Hey Mani,</p>
+    <p>February 23rd. A date worth remembering. 🌸</p>
+    <p>
+      Funny how it all started in Genshin — two random people thrown into the same world, just trying to survive spiral abyss.
+      I didn't expect to find someone like you there. But here we are. 🌸
+    </p>
+    <p>
+      The late night gaming sessions, the chaos of dropped loot, the "wait I'm reviving you"
+      moments that somehow turned into actual conversations about life — those are the ones I don't forget.
+    </p>
+    <p>
+      You're honestly one of the best listeners I know. Like genuinely.
+      
+    </p>
+    <p>
+      I hope this year brings you everything you've been working towards — more wins, more beautiful moments
+      and a life that feels as good as a 5-star pull on your first 10. 🌟
+    </p>
+    <p>
+      Keep being you. You have no idea how much that matters. 🌟
+    </p>
+    <p class="letter-sign">— Someone who's really glad the universe put us in the same world ✨</p>
+  </div>
+</section>
+
+<!-- ─── INTERACTIVE ─── -->
+<section id="interactive">
+  <p class="section-label"> Play time</p>
+  <h2 class="section-title">Let's have a little fun.</h2>
+
+  <!-- CAKE -->
+  <p style="text-align:center; font-family:'Lato',sans-serif; color:var(--accent); margin-top:10px;">Click the cake 👇</p>
+  <button class="cake-btn" id="cakeBtn">🎂</button>
+  <div class="surprise-msg" id="surpriseMsg">
+    🎉 Another year of being absolutely amazing. Happy birthday, Mani. 🎊
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-card">
+    <p class="quiz-q">❓ How well do you know me? What's the first game we connected on?</p>
+    <div class="quiz-opts">
+      <button class="quiz-opt" onclick="answer(this, false)">BGMI — obviously</button>
+      <button class="quiz-opt" onclick="answer(this, true)">Genshin Impact 🌸</button>
+      <button class="quiz-opt" onclick="answer(this, false)">Never — we met IRL</button>
+    </div>
+    <div class="quiz-result" id="quizResult"></div>
+  </div>
+
+  <!-- DON'T CLICK -->
+  <button class="danger-btn" id="dangerBtn">🚫 Don't click this</button>
+  <div class="danger-msg" id="dangerMsg">
+    I said DON'T click it 😭 <br>Anyway... you're stuck with me now. That's the punishment. 🙃
+  </div>
+</section>
+
+<!-- ─── ENDING ─── -->
+<section id="ending">
+  <div class="confetti-strip">🎊 ✨ 🎮 ✨ 🎊</div>
+  <h2 class="ending-title">Let's make more<br>stupid memories.</h2>
+  <p class="ending-sub">Happy Birthday again, Mani. You deserve the world. </p>
+  <button class="firework-btn" onclick="launchFireworks()"> Set off Fireworks!</button>
+</section>
+
+<script>
+  // ─── STARS ───
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.setProperty('--dur', (2 + Math.random() * 3) + 's');
+    s.style.setProperty('--delay', (Math.random() * 4) + 's');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    starsEl.appendChild(s);
+  }
+
+  // ─── CAKE ───
+  document.getElementById('cakeBtn').addEventListener('click', function() {
+    const msg = document.getElementById('surpriseMsg');
+    msg.style.display = 'block';
+    this.style.animation = 'none';
+    this.style.transform = 'scale(1.4) rotate(10deg)';
+    setTimeout(() => { this.style.transform = ''; this.style.animation = 'float 2.5s ease-in-out infinite'; }, 400);
+  });
+
+  // ─── QUIZ ───
+  let answered = false;
+  function answer(el, correct) {
+    if (answered) return;
+    answered = true;
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach(o => o.disabled = true);
+    el.classList.add(correct ? 'correct' : 'wrong');
+    document.getElementById('quizResult').textContent = correct
+      ? " Yeah!! That's where it all started 🌸"
+      : "Really?? It was Genshin! How do you not know this 😭";
+    if (!correct) {
+      document.querySelectorAll('.quiz-opt')[1].classList.add('correct');
+    }
+  }
+
+  // ─── DON'T CLICK ───
+  document.getElementById('dangerBtn').addEventListener('click', function() {
+    const msg = document.getElementById('dangerMsg');
+    msg.style.display = 'block';
+    msg.style.animation = 'none';
+    void msg.offsetWidth;
+    msg.style.animation = 'pop 0.4s ease';
+    this.textContent = ' You clicked it. Rip.';
+    this.disabled = true;
+  });
+
+  // ─── FIREWORKS ───
+  const canvas = document.getElementById('fireworks-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  let particles = [];
+  const colors = ['#e8834a','#f4a96a','#c0622a','#fceade','#fff','#f7c59f'];
+
+  function Particle(x, y) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random() - 0.5) * 8;
+    this.vy = (Math.random() - 0.5) * 8;
+    this.alpha = 1;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+    this.radius = Math.random() * 3 + 1;
+  }
+
+  Particle.prototype.update = function() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.12;
+    this.alpha -= 0.018;
+  };
+
+  Particle.prototype.draw = function() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
+  function explode(x, y) {
+    for (let i = 0; i < 80; i++) particles.push(new Particle(x, y));
+  }
+
+  let animating = false;
+  function animate() {
+    if (!animating) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.alpha > 0);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+
+  function launchFireworks() {
+    animating = true;
+    animate();
+    let count = 0;
+    const interval = setInterval(() => {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.6;
+      explode(x, y);
+      count++;
+      if (count >= 12) {
+        clearInterval(interval);
+        setTimeout(() => { animating = false; ctx.clearRect(0,0,canvas.width,canvas.height); }, 3000);
+      }
+    }, 250);
+  }
+</script>
+</body>
+</html>
